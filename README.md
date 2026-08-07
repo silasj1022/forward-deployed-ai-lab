@@ -3,33 +3,46 @@
 [![Python 3.11–3.13](https://img.shields.io/badge/python-3.11--3.13-blue.svg)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-A public, runnable reference implementation for designing, evaluating, governing, and operating **enterprise agentic AI systems**. The flagship scenario combines approved-knowledge retrieval, agent orchestration, Salesforce-ready integration, named human approval, deterministic evaluation, adversarial testing, traceability, and tamper-evident audit logging.
+A public, runnable reference implementation for designing, evaluating, governing, and operating **enterprise agentic AI workflows**. The reference scenario combines approved-knowledge retrieval, agent orchestration, a Salesforce REST/SOQL integration pattern, named human approval, deterministic evaluation, adversarial testing, traceability, and tamper-evident audit logging.
 
-The repository is designed to demonstrate the work expected of a **Lead/Principal AI Forward-Deployed Engineer** and a **Federal AI Architect** without exposing employer, customer, student, government, or proprietary data.
+The project is intended to make architecture and engineering decisions inspectable: where AI reasoning is useful, where deterministic policy should take control, how consequential actions can require human authority, and how an AI workflow can be tested before promotion.
 
-> **Truth-in-engineering:** The default runtime uses synthetic data and a deterministic grounded-response provider. Optional LLM, vector, MLOps, distributed-data, cloud, and agent-framework packages are labeled as implemented, optional, or planned. Synthetic benchmark results validate this repository’s workflow—not real-world model quality, production scale, or platform tenure.
+> **Truth in engineering:** The default runtime uses synthetic data and a deterministic grounded-response provider. Optional LLM, vector, MLOps, distributed-data, cloud, and agent-framework capabilities are labeled by implementation status. Synthetic benchmark results validate this repository's workflow and controls—not real-world model quality, production scale, customer adoption, platform certification, or production Salesforce tenure.
 
-> **Stable repository URL:** The public repository slug remains `forward-deployed-ai-lab` so shared links stay valid. The product and portfolio identity is **Enterprise Agent Foundry**.
+> **Stable repository URL:** The public repository slug remains `forward-deployed-ai-lab` so shared links stay valid. The project identity is **Enterprise Agent Foundry**.
 
 ## What a reviewer can verify
 
 - A multi-stage workflow: **intake → enterprise context → retrieval → policy → response/action proposal → approval → evaluation → audit**
 - BM25 retrieval over approved synthetic knowledge with role filtering and source citations
 - Prompt-injection, secret-exfiltration, data-minimization, and destructive-action controls
-- Human-review routing for Salesforce Case updates, closures, escalations, and refund proposals
-- Salesforce REST integration with a safe synthetic system-of-record fallback
+- Human-review routing for consequential system-of-record actions
+- Salesforce REST/SOQL integration pattern with a safe synthetic system-of-record fallback
 - Hash-chained, append-only JSONL audit events with secret redaction
 - Golden-set and adversarial release gates that run without API keys
-- FastAPI/OpenAPI, browser demo, Replit, Dev Container/Codespaces, Docker, Kubernetes, GitHub Actions, GitLab CI, Dependabot, and dependency-audit configurations
-- Optional LangGraph, MLflow, PySpark/Databricks, vector-store, cloud, and provider extension paths
+- FastAPI/OpenAPI, browser demo, Dev Container/Codespaces configuration, Docker, Kubernetes manifests, GitHub Actions, GitLab CI, Dependabot, CodeQL, and dependency-review configurations
+- Clearly labeled extension paths for LangGraph, MLflow, PySpark/Databricks, vector stores, cloud platforms, and additional agent frameworks
 
-## Ten-minute recruiter path
+## Verified repository evidence
+
+The current synthetic evidence includes:
+
+- **30** automated tests passing
+- **88.43%** measured branch coverage with an enforced 80% minimum
+- **10/10** golden-set scenarios passing
+- **8/8** adversarial scenarios passing
+- clean wheel and source-distribution installation tests
+- container build and health smoke validation
+
+These results validate routing, controls, retrieval, approvals, packaging, and evaluation behavior on the included synthetic datasets. They are not production-scale claims.
+
+## Ten-minute review path
 
 1. Review this README and the architecture below.
-2. Run `make install verify-repo lint typecheck test evaluate red-team`.
-3. Start the demo with `make run`.
-4. Open `http://localhost:3000` and `http://localhost:3000/docs`.
-5. Inspect the checked-in evaluation and red-team artifacts.
+2. Open `docs/evidence-index.md` to see which capabilities are verified, implemented, optional, or planned.
+3. Review `docs/system-card.md` and `docs/threat-model.md` for intended use, authority boundaries, and limitations.
+4. Run `make install verify-repo lint typecheck test evaluate red-team`.
+5. Start the demo with `make run`, then inspect the API and browser workflow.
 
 ## Quick start
 
@@ -50,71 +63,50 @@ No API key is required for the default path.
 
 ```mermaid
 flowchart LR
-    U[Customer or mission request] --> I[Intake agent]
-    I --> S[Salesforce / enterprise context]
+    U[User or operational request] --> I[Intake]
+    I --> S[Enterprise context]
     I --> R[Approved knowledge retrieval]
-    S --> P[Policy and risk agent]
+    S --> P[Policy and risk decision]
     R --> P
     P -->|Allow| G[Grounded response]
     P -->|Review| H[Named human approval]
-    P -->|Block| B[Safe refusal / escalation]
-    H -->|Approve| W[Controlled system-of-record write]
+    P -->|Block| B[Safe refusal or escalation]
+    H -->|Approve| W[Controlled system-of-record action]
     H -->|Reject| B
     G --> E[Evaluation gate]
     W --> E
     B --> E
     E --> A[Hash-chained audit event]
-    E --> O[Optional MLflow / planned OpenTelemetry adapters]
+    E --> O[Optional observability adapters]
 ```
 
-The default orchestrator is framework-neutral and fully testable. Framework adapters must preserve the same domain contract, authority boundary, synthetic scenario, evaluation dataset, and audit schema. This makes framework comparisons meaningful instead of creating unrelated demo applications.
+The default orchestrator is framework-neutral and fully testable. Framework adapters must preserve the same domain contract, authority boundary, synthetic scenario, evaluation dataset, and audit schema so comparisons remain meaningful.
 
 ## Framework strategy
 
-| Priority | Framework or platform | Portfolio purpose | Status |
-|---:|---|---|---|
-| 1 | Salesforce REST + Agentforce SDK | Direct evidence for Salesforce JR346211 | REST implemented; Agentforce vertical planned |
-| 2 | LangGraph | Durable state, checkpointing, interrupts, and HITL | Optional adapter implemented; persistence proof planned |
-| 3 | OpenAI Agents SDK | Tools, handoffs, guardrails, tracing, MCP, and HITL | Shared-scenario adapter planned |
-| 4 | Microsoft Agent Framework | Production workflows, telemetry, checkpointing, and HITL | Shared-scenario adapter planned |
-| 5 | Google ADK | Provider/cloud portability, evaluation, MCP/A2A | Later comparison lane |
-| Comparison | CrewAI, AutoGen, Semantic Kernel | Bounded comparison or migration evidence | Optional only |
+| Framework or platform | Why it is useful | Current status |
+|---|---|---|
+| Salesforce REST/SOQL | Demonstrates system-of-record integration and approval-controlled actions | Implemented integration pattern with synthetic fallback |
+| Salesforce Agentforce SDK | Platform-native enterprise-agent extension | Planned validation lane; no production experience claimed |
+| LangGraph | Durable state, checkpointing, interrupts, and HITL | Optional adapter implemented; durable persistence proof planned |
+| OpenAI Agents SDK | Tools, handoffs, guardrails, tracing, MCP, and HITL | Shared-scenario adapter planned |
+| Microsoft Agent Framework | Enterprise workflows, telemetry, checkpointing, and HITL | Shared-scenario adapter planned |
+| Google ADK | Provider/cloud portability, evaluation, MCP/A2A | Later comparison lane |
+| CrewAI, AutoGen, Semantic Kernel | Bounded comparison or migration analysis | Optional only |
 
-## Salesforce integration
+A framework is added only when it contributes distinct architectural value and can be evaluated against the shared scenario. The project intentionally avoids treating package names as evidence of expertise.
 
-The Salesforce connector supports:
+## Salesforce integration pattern
+
+The connector supports:
 
 - SOQL queries through the Salesforce REST API
-- Synthetic Account and Case context for credential-free demonstrations
-- Approval-controlled Case update proposals
-- Explicit separation of read access, proposal generation, approval, and execution
-- Live-write protection through both `FDAI_LIVE_INTEGRATIONS_ENABLED=true` and `FDAI_ALLOW_SALESFORCE_WRITES=true`
+- synthetic Account and Case context for credential-free demonstrations
+- approval-controlled Case update proposals
+- explicit separation of read access, proposal generation, approval, and execution
+- live-write protection through explicit environment flags
 
-The next Salesforce milestone adds a Developer Edition or Trailhead Playground, modular Agentforce definitions, prompt templates with Salesforce field mappings, validation-first deployment, an MCP example, and a manually gated live-org smoke test. No production Agentforce experience is claimed until that evidence exists.
-
-## Evaluation evidence
-
-The current synthetic evidence includes:
-
-- **10/10** golden-set scenarios passing
-- **8/8** adversarial scenarios passing
-- **30** automated tests passing
-- **88.43%** measured branch coverage with an enforced 80% minimum
-- Coverage of at least **80%** enforced under documented exclusions
-
-These results validate routing, controls, retrieval, approvals, and evaluation behavior on included synthetic datasets. They are not production-scale claims.
-
-## Portfolio roadmap
-
-This repository is the flagship project in a broader evidence-first portfolio strategy:
-
-1. **Enterprise Agent Foundry** — end-to-end forward-deployed AI system
-2. **AI Evaluation Framework** — extract only after it has independent users and release cadence
-3. **AI Reference Architectures** — cloud, federal, and enterprise deployment blueprints
-4. **Federal AI Patterns** — secure and governed patterns for regulated environments
-5. **Enterprise RAG Patterns** — retrieval, evaluation, and observability comparisons
-
-The flagship repository is being matured first so future repositories are extracted from working, independently useful components rather than created as empty placeholders.
+A future Developer Edition or Trailhead validation path may add platform-native Agentforce artifacts. Until that work is completed and verified, the project claims only the implemented REST/SOQL integration pattern—not production Agentforce experience.
 
 ## Security and responsible AI
 
@@ -126,35 +118,26 @@ The flagship repository is being matured first so future repositories are extrac
 - Secret redaction before audit persistence
 - Hash chaining for tamper evidence
 - Container and Kubernetes hardening examples
-- NIST AI RMF-aligned governance concepts
+- NIST AI RMF-informed governance concepts
 
 This repository demonstrates engineering controls. It does not claim FedRAMP, DoD, SOC 2, NIST, or Salesforce certification.
 
-## Role alignment
+## What the project demonstrates
 
-### Salesforce JR346211 — AI Forward-Deployed Engineer
+- Converting an ambiguous enterprise problem into typed workflow contracts and measurable acceptance criteria
+- Separating deterministic policy and authorization from model reasoning
+- Building inspectable retrieval, tool, approval, evaluation, and audit boundaries
+- Integrating an AI workflow with a system-of-record pattern without granting uncontrolled authority
+- Designing release gates for quality, safety, packaging, and software-supply-chain evidence
+- Communicating architecture tradeoffs and limitations for technical, governance, and executive audiences
 
-- Converts an enterprise customer problem into a working AI workflow
-- Integrates approved knowledge and Salesforce-style systems of record
-- Demonstrates Python engineering, agentic orchestration, evaluation, and delivery
-- Provides an approval-controlled path for consequential actions
-- Includes recruiter-accessible documentation, API, tests, and CI
+## Roadmap
 
-### VTG — AI Architect
-
-- Covers agentic AI, RAG, provider adapters, autonomous/semi-autonomous workflows, evaluation, red teaming, hallucination controls, MLOps, governance, Spark/Databricks, cloud, containers, Kubernetes, and executive architecture artifacts
-- Separates fully implemented capabilities from optional adapters and planned extensions
-- Uses synthetic data so the design can be discussed publicly in federal and regulated-environment interviews
-
-## Release plan
-
-- **v0.4.0:** research-backed public foundation, validated synthetic workflow, governance, CI, and evidence model
-- **v1.0.0-rc.1:** release candidate with packaged runtime assets, clean-install artifact tests, replay-safe approvals, bounded Salesforce retries, SBOM, checksums, provenance, and release assets
-- **v1.0.0:** tag only after every release-candidate CI and security check is green
-- **v1.1:** durable LangGraph state, approval persistence, and framework comparison
-- **v1.2:** Spark, Databricks, MLflow, and large-data evaluation
-- **v1.3:** Azure, AWS, and Google Cloud deployment blueprints
-- **v1.4:** Agentforce, MCP, and OpenTelemetry integration evidence
+- **Current baseline:** validated synthetic workflow, governance, CI/security checks, packaging, and evidence model
+- **Next:** durable approval persistence and deeper workflow-state validation
+- **Next:** evaluation and observability expansion with richer trajectory/tool metrics
+- **Next:** one verified cloud deployment path and platform-native integration evidence
+- **Later:** comparable framework implementations only where they add independent value
 
 ## License
 
