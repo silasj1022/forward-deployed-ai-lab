@@ -2,7 +2,7 @@
 
 ## Objective
 
-Demonstrate architectural judgment and portability without maintaining five unrelated applications.
+Demonstrate architectural judgment, portability, and evidence-driven framework selection without maintaining unrelated applications or presenting package names as professional experience.
 
 ## Stable domain contract
 
@@ -22,24 +22,25 @@ The shared contract owns the business behavior. Framework adapters own execution
 
 ## Priority lanes
 
-| Priority | Framework/platform | Why it belongs | Required proof |
-|---:|---|---|---|
-| 1 | Salesforce Agentforce SDK + REST | Direct match to the Salesforce role and enterprise system of record | modular agent definition, prompt template, field mapping, validation-only deployment, approval-controlled write |
-| 2 | LangGraph | Durable state, checkpointing, interrupts, explicit workflow control | pause/resume test, persistent thread, idempotent approval path |
-| 3 | OpenAI Agents SDK | Small primitives, tools, handoffs, guardrails, tracing, MCP | tool guardrails, traced run, handoff test, workflow eval |
-| 4 | Microsoft Agent Framework | Current Microsoft successor to AutoGen and Semantic Kernel, enterprise workflow and telemetry features | graph workflow, middleware, HITL, OpenTelemetry trace |
-| 5 | Google ADK | Cloud-portable production lane with graph workflows, evaluation, deployment, MCP and A2A | shared-scenario adapter and benchmark |
-| Comparison only | CrewAI, AutoGen, Semantic Kernel | Requested by the VTG role or useful for migration discussion, but not core portfolio dependencies | one bounded comparison example or migration note |
+| Framework/platform | Why it belongs | Required proof before calling it verified |
+|---|---|---|
+| Salesforce REST/SOQL | Demonstrates enterprise system-of-record integration with explicit authority boundaries | authenticated read path, proposal flow, approval-controlled write, failure handling, synthetic fallback |
+| Salesforce Agentforce SDK | Provides a platform-native extension path for Salesforce-centered workflows | modular agent definition, prompt template, field mapping, validation deployment, approval-controlled action |
+| LangGraph | Durable state, checkpointing, interrupts, and explicit workflow control | pause/resume test, persistent thread, idempotent approval path |
+| OpenAI Agents SDK | Tools, handoffs, guardrails, tracing, MCP, and human approval patterns | tool guardrails, traced run, handoff test, workflow evaluation |
+| Microsoft Agent Framework | Enterprise workflows, middleware, telemetry, checkpointing, and HITL | graph workflow, middleware, HITL, OpenTelemetry trace |
+| Google ADK | Provider and cloud portability plus workflow and interoperability patterns | shared-scenario adapter and benchmark |
+| CrewAI, AutoGen, Semantic Kernel | Useful for bounded comparison or migration discussion | one shared-scenario comparison or migration note |
 
 ## Guardrail against a framework zoo
 
-A framework is not added because it is popular. It is added only when:
+A framework is not added because it is popular or appears in a job description. It is added only when:
 
-1. it implements the same customer-operations scenario;
+1. it implements the same enterprise scenario;
 2. it uses the shared synthetic data;
 3. it honors the same authority boundary;
 4. it passes the same deterministic tests;
-5. it emits compatible traces;
+5. it emits compatible traces or evidence;
 6. its differences are documented in an ADR.
 
 ## Comparison dimensions
@@ -57,4 +58,4 @@ A framework is not added because it is popular. It is added only when:
 - latency and cost;
 - operational failure modes.
 
-No framework will receive a universal "best" label. Recommendations will be use-case-specific.
+No framework receives a universal "best" label. Recommendations remain use-case-specific, and implementation claims are separated from planned research lanes.
