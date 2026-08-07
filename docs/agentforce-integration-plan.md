@@ -2,7 +2,7 @@
 
 ## Goal
 
-Add direct, public evidence for the Salesforce AI Forward-Deployed Engineer role without overstating platform experience.
+Evaluate whether a platform-native Salesforce agent implementation adds independent architectural evidence beyond the existing REST/SOQL integration pattern, without overstating platform experience.
 
 ## Scope
 
@@ -54,12 +54,12 @@ Use a Salesforce Developer Edition or Trailhead Playground containing synthetic:
 - no credential appears in Git history or artifacts;
 - a Case write cannot occur without both reviewer approval and write-enablement configuration;
 - the demo produces a trace and audit record;
-- README and resume wording distinguish REST integration, Agentforce SDK work, and production experience.
+- public wording distinguishes the existing REST integration pattern, any verified Agentforce SDK work, and production experience.
 
-## Resume wording after validation
+## CV wording after validation
 
-Only after the public integration is working and reproducible:
+Only after the public integration is working and reproducible would wording such as the following be supported:
 
-> Built a public Salesforce-integrated agentic workflow using Python, Agentforce SDK/REST interfaces, approved Knowledge retrieval, human approval, evaluation gates, and auditable Case updates in a synthetic Developer Edition environment.
+> Built and validated a public Salesforce-integrated agentic workflow using Python, Agentforce SDK/REST interfaces, approved Knowledge retrieval, human approval, evaluation gates, and auditable Case updates in a synthetic Developer Edition environment.
 
 Do not claim enterprise Agentforce production tenure based solely on this project.

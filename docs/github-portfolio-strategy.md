@@ -2,77 +2,82 @@
 
 ## Profile surface
 
-Create a public repository named `silasj1022/silasj1022` with a root `README.md`. GitHub displays that README on the profile when the repository name matches the username, it is public, and the README has content.
+Maintain the public profile repository `silasj1022/silasj1022` with a concise root `README.md` focused on durable capabilities rather than a specific employer or requisition.
 
 The profile README should contain:
 
 - one-sentence positioning statement;
-- target domains: forward-deployed AI, enterprise data platforms, responsible AI, and federal modernization;
+- target domains: applied AI architecture, enterprise data platforms, responsible AI, education technology, and modernization;
 - a featured-project section;
 - architecture and evaluation specialties;
-- links to LinkedIn, resume, and the live demo;
-- a short "currently building" section that distinguishes active work from completed releases.
+- links to LinkedIn, CV, and inspectable project evidence;
+- a short "current engineering focus" section that distinguishes active work from completed and verified capabilities.
 
-Pin this repository as the first item. GitHub supports up to six pinned repositories and gists combined.
+Pin this repository as a featured engineering project alongside other independently useful work.
 
 ## Repository metadata
 
 Recommended description:
 
-> Auditable enterprise AI workflow with RAG, Salesforce integration, human approval, evaluation, red-team testing, and production delivery patterns.
+> Auditable enterprise agentic AI reference implementation with RAG, system-of-record integration, human approval, evaluation, red-team testing, and governed delivery patterns.
 
-Recommended topics:
+Recommended topics should reflect implemented capability first:
 
 - `agentic-ai`
-- `forward-deployed-engineering`
-- `salesforce`
-- `agentforce`
+- `enterprise-ai`
 - `rag`
+- `salesforce`
 - `human-in-the-loop`
 - `llm-evaluation`
 - `responsible-ai`
 - `ai-governance`
 - `fastapi`
-- `langgraph`
-- `openai-agents`
-- `microsoft-agent-framework`
-- `mlflow`
-- `nist-ai-rmf`
 - `python`
+- `ci-cd`
+- `security-testing`
 
-Keep the list focused; GitHub permits up to 20 topics.
+Add framework-specific topics only after a meaningful implementation exists. Avoid using a roadmap dependency as if it were completed expertise.
 
-## Recruiter presentation
+## Hiring-manager presentation
 
 The top of the README should answer, without scrolling far:
 
-1. What customer problem does this solve?
+1. What enterprise problem does this reference implementation explore?
 2. What can a reviewer run without credentials?
-3. What is implemented versus planned?
+3. What is verified versus implemented versus planned?
 4. What evidence exists?
-5. Where is the architecture and demo?
+5. Where are the architecture, limitations, and demo path?
 
-Add:
+Add only when ready:
 
-- a 90-second demo video or GIF;
+- a short demo video or GIF;
 - a static social-preview image;
-- a green CI badge only after the workflow runs successfully;
-- a release badge only after a tagged release exists;
+- a green CI badge tied to current workflows;
+- a release badge only after a verified release or prerelease exists;
 - a concise architecture image;
-- an "evidence, not claims" table.
+- an evidence index linking claims to code, tests, and results.
 
 ## Reproducibility
 
 - Dev Container and Codespaces support.
 - `make install verify-repo lint typecheck test evaluate red-team`.
-- a tagged `v1.0.0` release only after the release-candidate CI and security checks are green;
 - generated release notes;
-- release artifacts containing evaluation reports;
+- release artifacts containing evaluation reports where configured;
 - resolved CycloneDX SBOM, SHA256 checksums, clean-install tests, and artifact provenance for distributions.
+
+Do not describe release automation as complete until the publication workflow itself has been exercised successfully.
 
 ## Research visibility
 
-Use GitHub Releases and `CITATION.cff` for stable references. Publish architecture notes under `docs/research/` and link them from the profile README. Each paper or benchmark should identify its version, dataset, method, limitations, and corresponding code release.
+Use GitHub Releases and `CITATION.cff` for stable references. Publish architecture notes under `docs/` and ensure each benchmark identifies its version, dataset, method, limitations, and corresponding code baseline.
+
+## Public-positioning rules
+
+- Lead with problems solved and architecture decisions, not target employers.
+- Keep portfolio evidence separate from professional employment history.
+- Do not imply production deployment, customer adoption, platform certification, or tenure that the repository cannot prove.
+- Prefer a smaller set of verified capabilities over a longer list of planned tools.
+- Treat synthetic benchmark results as scoped engineering evidence.
 
 ## Ready-to-use assets
 
